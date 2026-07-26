@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <base target="_top">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Data Pendaftar - Madinatul Auliya'</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <!-- Library PapaParse untuk membaca CSV dengan mudah -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+    <style>
+        .table-container {
+            overflow-x: auto;
+            margin-top: 30px;
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            border: 1px solid #eef2ef;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            white-space: nowrap;
+        }
+        th, td {
+            padding: 16px 20px;
+            border-bottom: 1px solid #eef2ef;
+        }
+        th {
+            background: var(--green-light);
+            color: var(--green-dark);
+            font-weight: 600;
+        }
+        tr:hover {
+            background: #f7fbf8;
+        }
+        .loading {
+            text-align: center;
+            padding: 50px;
+            font-size: 1.2rem;
+            color: var(--green-primary);
+        }
+        .status-badge {
+            background: var(--green-soft);
+            color: var(--green-dark);
+            padding: 6px 12px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="container">
+            <div class="logo-area">
+                <img src="logo pondok.jpeg" alt="Logo Madinatul Auliya" />
+                <div class="brand">Pondok <span>Madinatul Auliya'</span></div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Beranda</a></li>
+                    <li><a href="index.html#pendaftaran" class="btn-daftar-nav">Daftar Baru</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- KONTEN DATA -->
+    <section style="padding: 60px 0; min-height: 80vh; background: #f0f7f0;">
+        <div class="container">
+            <h2 class="section-title">Data <span>Pendaftar</span></h2>
+            <p class="section-subtitle">Daftar calon santri yang telah mengisi formulir pendaftaran.</p>
+            
+            <div class="table-container">
+                <div id="loading" class="loading">Memuat data dari Google Sheet... ⏳</div>
+                <table id="dataTable" style="display:none;">
+                    <thead>
+                        <tr>
+                            <th>Waktu Daftar</th>
+                            <th>Nama Lengkap</th>
+                            <th>Asal / Tempat Lahir</th>
+                            <th>Instansi / Sekolah Saat Ini</th>
+                            <th>Status Santri</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <!-- Data pendaftar akan dimunculkan di sini oleh JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-brand">Pondok Pesantren <span>Madinatul Auliya'</span></div>
+            <p>&copy; 2026 Madinatul Auliya' — Mencetak Generasi Qur'ani Berakhlak Mulia</p>
+        </div>
+    </footer>
+
+    <script>
+        // Menggunakan Google Visualization API untuk menghindari masalah CORS
+        const sheetId = '1SXWjqeQBF_fy-2yYjNp-BqcIbiS4MLBg3wJTnzz2oO4';
+        const url = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:json&tq&gid=530878443`;
+
+        fetch(url)
+            .then(res => res.text())
+            .then(text => {
+                // Memotong teks tambahan /*O_o*/ dari respons JSON Google
+                const json = JSON.parse(text.substr(47).slice(0, -2));
+                
+                const rows = json.table.rows;
+                const tbody = document.getElementById('tableBody');
+                
+                // Hilangkan teks loading
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('dataTable').style.display = 'table';
+
+                // Masukkan data ke dalam tabel
+                rows.forEach(row => {
+                    // Cek jika baris memiliki nama (kolom B, indeks 1)
+                    if(row.c[1] && row.c[1].v) {
+                        const tr = document.createElement('tr');
+                        
+                        // Menangani kemungkinan kolom kosong (null)
+                        const getVal = (colIndex) => row.c[colIndex] ? (row.c[colIndex].f || row.c[colIndex].v) : '-';
+                        
+                        tr.innerHTML = `
+                            <td style="color: #666; font-size: 0.9rem;">${getVal(0)}</td>
+                            <td><strong style="color: var(--green-dark);">${getVal(1)}</strong></td>
+                            <td>${getVal(2)}</td>
+                            <td>${getVal(7)}</td>
+                            <td><span class="status-badge">${getVal(16)}</span></td>
+                        `;
+                        
+                        tbody.appendChild(tr);
+                    }
+                });
+            })
+            .catch(error => {
+                document.getElementById('loading').innerHTML = "Gagal memuat data. Kemungkinan file diblokir oleh browser karena dibuka secara lokal (CORS). Cobalah upload ke GitHub dan akses secara online.";
+                console.error("Error fetching data:", error);
+            });
+    </script>
+</body>
+</html>
