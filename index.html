@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <base target="_top">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pondok Pesantren Madinatul Auliya'</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap"
+        rel="stylesheet" />
+
+    <style>
+        /* --- RESET & BASE --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f0f7f0;
+            color: #1e3a2f;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- PALETTE HIJAU --- */
+        :root {
+            --green-dark: #0f3b2a;
+            --green-primary: #1a6e4a;
+            --green-medium: #2d8f5e;
+            --green-soft: #a8d5ba;
+            --green-light: #d4efe0;
+            --gold: #d4a843;
+            --gold-light: #f0dfb8;
+            --white: #ffffff;
+            --shadow: 0 8px 30px rgba(0, 40, 20, 0.15);
+        }
+
+        /* --- BUTTON --- */
+        .btn-primary {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--green-dark);
+            font-weight: 600;
+            padding: 14px 40px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 14px rgba(212, 168, 67, 0.4);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: #c49a3a;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(212, 168, 67, 0.5);
+        }
+
+        .btn-outline {
+            display: inline-block;
+            background: transparent;
+            color: var(--white);
+            font-weight: 600;
+            padding: 12px 34px;
+            border-radius: 50px;
+            font-size: 1rem;
+            border: 2px solid var(--white);
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline:hover {
+            background: var(--white);
+            color: var(--green-primary);
+        }
+
+        /* --- HEADER --- */
+        header {
+            background: var(--green-dark);
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        header .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo-area img {
+            height: 55px;
+            width: auto;
+            border-radius: 8px;
+            background: var(--white);
+            padding: 4px;
+            object-fit: contain;
+        }
+
+        .logo-area .brand {
+            color: var(--white);
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .logo-area .brand span {
+            color: var(--gold);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 28px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        nav ul li a {
+            color: rgba(255, 255, 255, 0.85);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--white);
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        nav ul li .btn-daftar-nav {
+            background: var(--gold);
+            color: var(--green-dark);
+            padding: 8px 22px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        nav ul li .btn-daftar-nav:hover {
+            background: #c49a3a;
+            transform: scale(1.05);
+        }
+
+        /* --- HERO --- */
+        .hero {
+            background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-primary) 70%, var(--green-medium) 100%);
+            padding: 80px 0 100px;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(168, 213, 186, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(212, 168, 67, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-family: 'Amiri', serif;
+            font-size: 3.2rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            color: var(--gold);
+        }
+
+        .hero .subtitle {
+            font-size: 1.2rem;
+            font-weight: 300;
+            opacity: 0.9;
+            max-width: 650px;
+            margin: 0 auto 30px;
+        }
+
+        .hero .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(4px);
+            padding: 6px 24px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            margin-bottom: 24px;
+        }
+
+        .hero .btn-group {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* --- SECTION UMUM --- */
+        section {
+            padding: 70px 0;
+        }
+
+        .section-title {
+            font-family: 'Amiri', serif;
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: var(--green-dark);
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        .section-title span {
+            color: var(--gold);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #3d5e4f;
+            max-width: 650px;
+            margin: 0 auto 50px;
+            font-size: 1.05rem;
+        }
+
+        .section-divider {
+            width: 70px;
+            height: 4px;
+            background: var(--gold);
+            margin: 0 auto 20px;
+            border-radius: 4px;
+        }
+
+        /* --- ABOUT --- */
+        .about {
+            background: var(--white);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-image {
+            background: var(--green-light);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            min-height: 260px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: var(--shadow);
+        }
+
+        .about-image .icon-large {
+            font-size: 4rem;
+            margin-bottom: 10px;
+        }
+
+        .about-image p {
+            font-weight: 500;
+            color: var(--green-dark);
+        }
+
+        .about-text h3 {
+            font-size: 1.6rem;
+            color: var(--green-primary);
+            margin-bottom: 16px;
+        }
+
+        .about-text p {
+            margin-bottom: 16px;
+            color: #2d4a3d;
+        }
+
+        .about-text .feature-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px 20px;
+            margin-top: 20px;
+        }
+
+        .about-text .feature-list li {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+        }
+
+        .about-text .feature-list li::before {
+            content: '✓';
+            color: var(--gold);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        /* --- PROGRAM --- */
+        .programs {
+            background: var(--green-light);
+        }
+
+        .program-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        .program-card {
+            background: var(--white);
+            padding: 32px 24px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            border-bottom: 5px solid var(--green-soft);
+        }
+
+        .program-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 40px rgba(0, 40, 20, 0.15);
+            border-bottom-color: var(--gold);
+        }
+
+        .program-card .icon {
+            font-size: 3rem;
+            margin-bottom: 12px;
+        }
+
+        .program-card h4 {
+            font-size: 1.3rem;
+            color: var(--green-dark);
+            margin-bottom: 8px;
+        }
+
+        .program-card p {
+            color: #3d5e4f;
+            font-size: 0.95rem;
+        }
+
+        /* --- PENDAFTARAN --- */
+        .registration {
+            background: var(--green-dark);
+            color: var(--white);
+            text-align: center;
+            padding: 80px 0;
+        }
+
+        .registration .section-title {
+            color: var(--white);
+        }
+
+        .registration .section-title span {
+            color: var(--gold);
+        }
+
+        .registration .section-subtitle {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .registration .section-divider {
+            background: var(--gold);
+        }
+
+        .registration .btn-primary {
+            font-size: 1.2rem;
+            padding: 16px 50px;
+            margin-top: 16px;
+        }
+
+        .registration .info-text {
+            margin-top: 20px;
+            font-size: 0.95rem;
+            opacity: 0.75;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #072217;
+            color: rgba(255, 255, 255, 0.7);
+            padding: 40px 0 24px;
+            text-align: center;
+        }
+
+        footer .footer-brand {
+            font-family: 'Amiri', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 6px;
+        }
+
+        footer .footer-brand span {
+            color: var(--gold);
+        }
+
+        footer p {
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 900px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .hero h1 {
+                font-size: 2.4rem;
+            }
+
+            .logo-area .brand {
+                font-size: 1rem;
+            }
+
+            nav ul {
+                gap: 14px;
+            }
+        }
+
+        @media (max-width: 700px) {
+            header .container {
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
+            }
+
+            .logo-area {
+                justify-content: center;
+            }
+
+            nav ul {
+                justify-content: center;
+                gap: 12px;
+            }
+
+            nav ul li a {
+                font-size: 0.85rem;
+            }
+
+            nav ul li .btn-daftar-nav {
+                padding: 6px 16px;
+                font-size: 0.85rem;
+            }
+
+            .hero {
+                padding: 60px 0 70px;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .about-text .feature-list {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .registration .btn-primary {
+                padding: 14px 30px;
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.6rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1rem;
+            }
+
+            .btn-primary {
+                padding: 12px 28px;
+                font-size: 0.95rem;
+            }
+
+            .program-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="container">
+            <div class="logo-area">
+                <!-- Logo dari Google Drive (pastikan file dibagikan publik) -->
+                <img src="https://lh3.googleusercontent.com/d/1KNlp9vIT2quLNsBP6sh-GJRMcu39mLI2"
+                    alt="Logo Madinatul Auliya"
+                    onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22100%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 fill=%22%231a6e4a%22/%3E%3Ctext x=%2250%22 y=%2255%22 text-anchor=%22middle%22 font-size=%2230%22 fill=%22%23d4a843%22 font-family=%22serif%22%3EM%3C/text%3E%3C/svg%3E'" />
+                <div class="brand">Pondok <span>Madinatul Auliya'</span></div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#tentang">Tentang</a></li>
+                    <li><a href="#program">Program</a></li>
+                    <li><a href="#pendaftaran" class="btn-daftar-nav">Daftar</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container">
+            <div class="badge">🏛️ Pondok Tahfidz &amp; Ilmu Al-Qur'an</div>
+            <h1>Selamat Datang di<br /><span>Madinatul Auliya'</span></h1>
+            <p class="subtitle">
+                Mencetak generasi Qur'ani yang berakhlak mulia, berilmu, dan cinta Al-Qur'an
+                dalam naungan pendidikan pesantren yang asri dan berkah.
+            </p>
+            <div class="btn-group">
+                <a href="#pendaftaran" class="btn-primary">📋 Daftar Santri Baru</a>
+                <a href="#tentang" class="btn-outline">Pelajari Lebih Lanjut</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- TENTANG -->
+    <section class="about" id="tentang">
+        <div class="container">
+            <div class="section-divider"></div>
+            <h2 class="section-title">Tentang <span>Madinatul Auliya'</span></h2>
+            <p class="section-subtitle">
+                Pesantren yang mengintegrasikan hafalan Al-Qur'an dengan pendidikan karakter dan
+                keterampilan hidup.
+            </p>
+
+            <div class="about-grid">
+                <div class="about-image">
+                    <div class="icon-large">🕌</div>
+                    <p>— Menjaga tradisi, merangkul masa depan —</p>
+                    <small style="margin-top:12px; color:#2d5a44;">
+                        <strong>Pondok Pesantren Madinatul Auliya'</strong>
+                    </small>
+                </div>
+                <div class="about-text">
+                    <h3>Membentuk Generasi Rabbani</h3>
+                    <p>
+                        Berdiri dengan tekad mencetak <strong>penghafal Qur'an</strong> yang tidak
+                        hanya fasih dalam bacaan, tetapi juga mendalam dalam pemahaman dan
+                        pengamalan. Kami menggabungkan kurikulum tahfidz dengan pendidikan formal
+                        dan pembinaan akhlak.
+                    </p>
+                    <p>
+                        Dengan lingkungan yang asri dan tenang, santri dibimbing oleh para asatidz
+                        yang berpengalaman dan berdedikasi tinggi.
+                    </p>
+                    <ul class="feature-list">
+                        <li>Hafalan 30 Juz</li>
+                        <li>Pendidikan Karakter</li>
+                        <li>Asrama Putra &amp; Putri</li>
+                        <li>Kegiatan Ekstrakurikuler</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROGRAM -->
+    <section class="programs" id="program">
+        <div class="container">
+            <div class="section-divider"></div>
+            <h2 class="section-title">Program <span>Unggulan</span></h2>
+            <p class="section-subtitle">
+                Berbagai program dirancang untuk mendukung santri dalam mencapai tujuan
+                dunia dan akhirat.
+            </p>
+
+            <div class="program-grid">
+                <div class="program-card">
+                    <div class="icon">📖</div>
+                    <h4>Tahfidz Al-Qur'an</h4>
+                    <p>Program hafalan 30 juz dengan metode talaqqi dan muroja'ah intensif.</p>
+                </div>
+                <div class="program-card">
+                    <div class="icon">🧑‍🏫</div>
+                    <h4>Pendidikan Formal</h4>
+                    <p>Kurikulum terpadu yang memadukan ilmu agama dan pengetahuan umum.</p>
+                </div>
+                <div class="program-card">
+                    <div class="icon">🌿</div>
+                    <h4>Pembinaan Akhlak</h4>
+                    <p>Pembentukan karakter Islami melalui keteladanan dan pembiasaan sehari-hari.</p>
+                </div>
+                <div class="program-card">
+                    <div class="icon">🏕️</div>
+                    <h4>Kegiatan Santri</h4>
+                    <p>Beragam kegiatan ekstrakurikuler, outbound, dan bakti sosial.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PENDAFTARAN -->
+    <section class="registration" id="pendaftaran">
+        <div class="container">
+            <div class="section-divider"></div>
+            <h2 class="section-title">Ayo Bergabung <span>Bersama Kami</span></h2>
+            <p class="section-subtitle">
+                Pendaftaran santri baru tahun ajaran 2026/2027 telah dibuka.
+                Segera daftarkan putra-putri Anda untuk menjadi bagian dari keluarga besar
+                Madinatul Auliya'.
+            </p>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSeQ1_V-_BTrwbeEns6MzF3Iu-UWYTq4knFAgfEcIGlgPiLRAQ/viewform?usp=publish-editor"
+                target="_blank" class="btn-primary">
+                📝 Daftar Sekarang
+            </a>
+            <p class="info-text">
+                ⏳ Pendaftaran dibuka hingga kuota terpenuhi. <br />
+                Informasi lebih lanjut hubungi: 0812-3456-7890
+            </p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-brand">Pondok Pesantren <span>Madinatul Auliya'</span></div>
+            <p>
+                &copy; 2026 Madinatul Auliya' — Mencetak Generasi Qur'ani Berakhlak Mulia
+            </p>
+            <p style="margin-top:6px; font-size:0.8rem; opacity:0.6;">
+                Jl. Pesantren No. 1, Desa Madinatul Auliya, Indonesia
+            </p>
+        </div>
+    </footer>
+
+    <!-- SCRIPT SCROLLING UNTUK GOOGLE APPS SCRIPT -->
+    <script>
+        // Mencegah layar menjadi putih di GAS saat menekan anchor link (#)
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                const targetElement = document.getElementById(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
